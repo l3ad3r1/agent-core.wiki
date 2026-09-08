@@ -24,9 +24,13 @@ the ones that live in `agent-core` rather than in an app.
 
 ## Plugins
 
-- **`GrpcPluginSandbox` is a stub.** Third-party plugins do not yet run in an
-  isolated process. The script-plugin engine does enforce an instruction-count
-  deadline the plugin JS cannot catch, but that is not process isolation.
+- **No out-of-process plugin transport is bound.** `GrpcPluginSandbox` and the
+  registry are real and DI-bound, but `GrpcPluginTransportModule` declares the
+  transport set with `@Multibinds` and nothing implements it, so every plugin
+  runs in-process with full access to app memory. The missing piece is a
+  transport, not the sandbox. The script-plugin engine does enforce an
+  instruction-count deadline the plugin JS cannot catch, but that is not process
+  isolation.
   ([Hermes #6](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/6))
 
 ## Routing
